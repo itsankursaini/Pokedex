@@ -1,13 +1,22 @@
-import './Search.css';
+import { useState } from 'react';
 
-function Search({ onSearchChange }) {
+function Search({ onSearch }) {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setSearchTerm(value);
+    onSearch(value.toLowerCase()); // pass lowercase for case-insensitive match
+  };
+
   return (
-    <div className="search-wrapper">
+    <div className="search-container">
       <input
-        id="search-wrapperclass"
         type="text"
-        placeholder="Search Pokemon..."
-        onChange={(e) => onSearchChange(e.target.value.toLowerCase())}
+        placeholder="Search Pokemon by name..."
+        value={searchTerm}
+        onChange={handleChange}
+        className="search-input"
       />
     </div>
   );
