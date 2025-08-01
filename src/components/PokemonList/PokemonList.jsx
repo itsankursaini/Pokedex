@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "./temp.css";
+import "./PokemonList.css";
 
 function PokemonList() {
   const [pokemonList, setPokemonList] = useState([]);
